@@ -1,0 +1,145 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://www.example.com/cuestionario"
+           targetNamespace="http://www.example.com/cuestionario"
+           elementFormDefault="qualified">
+
+    <!-- Question Type -->
+    <xs:complexType name="QuestionType">
+        <xs:sequence>
+            <xs:element name="id_pregunta" type="xs:long"/>
+            <xs:element name="text_pregunta" type="xs:string"/>
+            <xs:element name="id_encuesta" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Answer Type -->
+    <xs:complexType name="AnswerType">
+        <xs:sequence>
+            <xs:element name="id_respuesta" type="xs:long"/>
+            <xs:element name="texto_respuesta" type="xs:string"/>
+            <xs:element name="fecha_registrada" type="xs:string"/>
+            <xs:element name="id_pregunta" type="xs:long"/>
+            <xs:element name="id_usuario" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Service Status for Responses -->
+    <xs:complexType name="ServiceStatus">
+        <xs:sequence>
+            <xs:element name="statusCode" type="xs:string"/>
+            <xs:element name="message" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ================================================================== -->
+    <!-- Question Operations -->
+    <!-- ================================================================== -->
+
+    <!-- Get Question by ID -->
+    <xs:element name="getQuestionByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id_pregunta" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getQuestionByIdResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="question" type="tns:QuestionType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Add Question -->
+    <xs:element name="addQuestionRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="text_pregunta" type="xs:string"/>
+                <xs:element name="id_encuesta" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="addQuestionResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serviceStatus" type="tns:ServiceStatus"/>
+                <xs:element name="question" type="tns:QuestionType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Update Question -->
+    <xs:element name="updateQuestionRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id_pregunta" type="xs:long"/>
+                <xs:element name="text_pregunta" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="updateQuestionResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serviceStatus" type="tns:ServiceStatus"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Delete Question -->
+    <xs:element name="deleteQuestionRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id_pregunta" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="deleteQuestionResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serviceStatus" type="tns:ServiceStatus"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- ================================================================== -->
+    <!-- Answer Operations -->
+    <!-- ================================================================== -->
+
+    <!-- Get Answer by ID -->
+    <xs:element name="getAnswerByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id_respuesta" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getAnswerByIdResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="answer" type="tns:AnswerType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Add Answer -->
+    <xs:element name="addAnswerRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="texto_respuesta" type="xs:string"/>
+                <xs:element name="id_pregunta" type="xs:long"/>
+                <xs:element name="id_usuario" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="addAnswerResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serviceStatus" type="tns:ServiceStatus"/>
+                <xs:element name="answer" type="tns:AnswerType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
